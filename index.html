@@ -52,7 +52,7 @@ button{font:inherit;border:none;background:none;cursor:pointer;color:inherit}
 .tag.ghost{background:#f1f4f8;color:#4b5563}
 .who{font-size:13px;color:var(--muted);margin:14px 0 4px}
 .line{font-size:24px;font-weight:700;line-height:1.35;letter-spacing:.2px;margin-bottom:12px;word-break:break-word}
-.line.hiddenText{color:transparent;text-shadow:0 0 14px rgba(0,0,0,.45);user-select:none}
+.line.hiddenText{color:transparent;text-shadow:0 0 16px rgba(0,0,0,.55);user-select:none}
 .qtext{font-size:14px;font-weight:700;color:#374151;margin:16px 0 10px}
 .opts{display:flex;flex-direction:column;gap:10px}
 .opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;padding:14px 16px;
@@ -60,6 +60,7 @@ button{font:inherit;border:none;background:none;cursor:pointer;color:inherit}
   transition:border-color .15s,background .15s}
 .opt .key{flex:0 0 26px;height:26px;border-radius:8px;background:#e9edf2;color:#4b5563;
   font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.opt .txt{flex:1}
 .opt:active{background:#eef2f7}
 .opt.locked{pointer-events:none}
 .opt.correct{border-color:#16a34a;background:var(--ok-soft)}
@@ -69,6 +70,9 @@ button{font:inherit;border:none;background:none;cursor:pointer;color:inherit}
 .verdict{font-weight:800;font-size:15px;margin-bottom:10px}
 .verdict.ok{color:var(--ok)}
 .verdict.bad{color:var(--bad)}
+.orig{background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.orig-en{font-weight:700;font-size:15px}
+.orig-cn{font-size:13px;color:var(--muted)}
 .tip{font-size:14px;color:#374151;line-height:1.6}
 .saybox{margin-top:14px;padding:14px;background:#f7f9fc;border-radius:14px;border:1px solid var(--line)}
 .saylabel{font-size:12px;color:var(--muted);margin-bottom:6px}
@@ -111,9 +115,9 @@ button{font:inherit;border:none;background:none;cursor:pointer;color:inherit}
 
     <div class="card tips">
       <div class="h">怎么玩</div>
-      <p>1. 先听对方说一句英文（点 🔊 可以重听，🐢 是慢速）。</p>
-      <p>2. 从两个选项里挑出这句话正确的意思。</p>
-      <p>3. 看完解析，跟着参考回答念一遍 —— 念出来才算练到。</p>
+      <p>1. 点 🔊 听对方说一句英文（原文默认藏着，想对答案再点 👀）。</p>
+      <p>2. 从两个英文回应里挑出合适的那个。</p>
+      <p>3. 看完解析，跟着参考回应念一遍 —— 念出来才算练到。</p>
     </div>
 
     <div class="card">
@@ -140,21 +144,25 @@ button{font:inherit;border:none;background:none;cursor:pointer;color:inherit}
         <span class="tag ghost" id="roleTag">你是酒店前台</span>
       </div>
       <div class="who"><span id="whoName">客人</span>说：</div>
-      <div class="line" id="enLine">Do you have a safe?</div>
+      <div class="line hiddenText" id="enLine">Do you have a safe?</div>
       <div class="row gap">
         <button class="chip" id="btnPlay">🔊 播放</button>
         <button class="chip" id="btnSlow">🐢 慢速</button>
-        <button class="chip" id="btnHide">🙈 隐藏原文</button>
+        <button class="chip" id="btnHide">👀 显示原文</button>
       </div>
-      <div class="qtext">这句话是什么意思？</div>
+      <div class="qtext">你该怎么回应？（选一句英文）</div>
       <div class="opts" id="opts"></div>
     </div>
 
     <div class="card" id="reward" hidden>
       <div class="verdict" id="verdict">✓ 答对了</div>
+      <div class="orig">
+        <div class="orig-en" id="origEn"></div>
+        <div class="orig-cn" id="origCn"></div>
+      </div>
       <div class="tip" id="tip"></div>
       <div class="saybox">
-        <div class="saylabel">试着这样回</div>
+        <div class="saylabel">参考回应</div>
         <div class="say" id="sayText"></div>
         <div class="row gap">
           <button class="chip" id="btnSayPlay">🔊 听一遍</button>
@@ -192,120 +200,120 @@ button{font:inherit;border:none;background:none;cursor:pointer;color:inherit}
 
   var SCENES = [
     { name:"酒店前台", role:"你是酒店前台", who:"客人", items:[
-      { en:"Do you have a safe?", o:["你们有没有保险箱？","你们有保安吗？"], tip:"safe 当名词是「保险箱」，保安是 security guard。", say:"Yes, there is a safe in every room." },
-      { en:"Is breakfast included in the rate?", o:["房价里含早餐吗？","房价里含税吗？"], tip:"included 是「包含在内」，含税是 tax included。", say:"Yes, breakfast is included." },
-      { en:"Could I get a late check-out tomorrow?", o:["我明天能晚点退房吗？","我明天能提前入住吗？"], tip:"check-out 退房，check-in 入住。", say:"Sure, we can do 2 p.m. for you." },
-      { en:"Is there a deposit?", o:["需要交押金吗？","需要交停车费吗？"], tip:"deposit 押金，停车费是 parking fee。", say:"Yes, 200 dollars, refundable at check-out." },
-      { en:"The air conditioning is not working.", o:["空调坏了。","暖气坏了。"], tip:"air conditioning 空调，暖气是 heating。", say:"Sorry about that. I will send someone up right away." },
-      { en:"Can you keep my luggage until this afternoon?", o:["能帮我寄存行李到下午吗？","能帮我把行李送到房间吗？"], tip:"keep my luggage 是寄存，送到房间是 send it up to my room。", say:"Of course. We will store it behind the desk." },
-      { en:"Is there a gym in the hotel?", o:["酒店里有健身房吗？","酒店里有游泳池吗？"], tip:"gym 健身房，泳池是 swimming pool。", say:"Yes, on the second floor. It is open 24 hours." },
-      { en:"What is the Wi-Fi password?", o:["Wi-Fi 密码是多少？","房卡密码是多少？"], tip:"Wi-Fi password 是上网密码，房卡是 key card。", say:"It is on the card by the door." },
-      { en:"Could I have one more towel?", o:["能再给我一条毛巾吗？","能再给我一个枕头吗？"], tip:"towel 毛巾，枕头是 pillow。", say:"Sure, I will bring one up." },
-      { en:"I think there is a problem with my bill.", o:["我觉得我的账单有问题。","我觉得我的包有问题。"], tip:"bill 账单，包是 bag。", say:"Let me take a look. What seems to be wrong?" },
-      { en:"Do you have any rooms available for tonight?", o:["今晚还有空房吗？","今晚还有空位吗？"], tip:"room available 是空房。", say:"Let me check. Yes, we have one double room left." },
-      { en:"Is the hotel close to the subway station?", o:["酒店离地铁站近吗？","酒店离火车站近吗？"], tip:"subway 地铁（美式），火车站是 train station。", say:"Yes, about a five-minute walk." },
-      { en:"Can I pay by card?", o:["可以刷卡吗？","可以办卡吗？"], tip:"pay by card 刷卡，办卡是 apply for a card。", say:"Yes, we take Visa and Mastercard." },
-      { en:"Could you book a taxi for me for 7 a.m.?", o:["能帮我订明早七点的车吗？","能帮我订明早七点的机票吗？"], tip:"book a taxi 是叫车，机票是 flight ticket。", say:"Sure, where to?" }
+      { en:"Do you have a safe?", cn:"你们有没有保险箱？", r:["Yes, there is a safe in every room.","Yes, we have a security guard at the entrance."], tip:"safe 当名词是「保险箱」，保安是 security guard。" },
+      { en:"Is breakfast included in the rate?", cn:"房价里含早餐吗？", r:["Yes, breakfast is included.","Yes, all taxes are included in the rate."], tip:"included 是「包含在内」，含税是 tax included。" },
+      { en:"Could I get a late check-out tomorrow?", cn:"我明天能晚点退房吗？", r:["Sure, we can do 2 p.m. for you.","Sure, you can check in early tomorrow."], tip:"check-out 退房，check-in 入住。" },
+      { en:"Is there a deposit?", cn:"需要交押金吗？", r:["Yes, 200 dollars, refundable at check-out.","Yes, parking is 200 dollars a night."], tip:"deposit 押金，停车费是 parking fee。" },
+      { en:"The air conditioning is not working.", cn:"空调坏了。", r:["Sorry about that. I will send someone up right away.","Sorry, I will send someone to check the heating."], tip:"air conditioning 空调，暖气是 heating。" },
+      { en:"Can you keep my luggage until this afternoon?", cn:"能帮我寄存行李到下午吗？", r:["Of course. We will store it behind the desk.","Of course. We will send it up to your room."], tip:"keep my luggage 是寄存，送到房间是 send it up to my room。" },
+      { en:"Is there a gym in the hotel?", cn:"酒店里有健身房吗？", r:["Yes, on the second floor. It is open 24 hours.","Yes, the pool is on the second floor."], tip:"gym 健身房，泳池是 swimming pool。" },
+      { en:"What is the Wi-Fi password?", cn:"Wi-Fi 密码是多少？", r:["It is on the card by the door.","Just tap your key card on the door lock."], tip:"Wi-Fi password 是上网密码，房卡是 key card。" },
+      { en:"Could I have one more towel?", cn:"能再给我一条毛巾吗？", r:["Sure, I will bring one up.","Sure, I will bring an extra pillow up."], tip:"towel 毛巾，枕头是 pillow。" },
+      { en:"I think there is a problem with my bill.", cn:"我觉得我的账单有问题。", r:["Let me take a look. What seems to be wrong?","Let me take a look at your bag."], tip:"bill 账单，包是 bag。" },
+      { en:"Do you have any rooms available for tonight?", cn:"今晚还有空房吗？", r:["Let me check. Yes, we have one double room left.","Sorry, the parking lot is full tonight."], tip:"room available 是空房。" },
+      { en:"Is the hotel close to the subway station?", cn:"酒店离地铁站近吗？", r:["Yes, about a five-minute walk.","Yes, the train station is just across the road."], tip:"subway 地铁（美式），火车站是 train station。" },
+      { en:"Can I pay by card?", cn:"可以刷卡吗？", r:["Yes, we take Visa and Mastercard.","Yes, you can apply for a membership card at the desk."], tip:"pay by card 刷卡，办卡是 apply for a card。" },
+      { en:"Could you book a taxi for me for 7 a.m.?", cn:"能帮我订明早七点的车吗？", r:["Sure, where to?","Sure, window or aisle seat?"], tip:"book a taxi 是叫车，机票是 flight ticket。" }
     ]},
     { name:"餐厅服务员", role:"你是餐厅服务员", who:"顾客", items:[
-      { en:"Do you have a table for two?", o:["有两人桌吗？","有两人套餐吗？"], tip:"table for two 两人桌，套餐是 set menu。", say:"Right this way, please." },
-      { en:"What is today's special?", o:["今天的特色菜是什么？","今天的特价酒是什么？"], tip:"special 指今日特色菜。", say:"Today's special is grilled salmon." },
-      { en:"Could we get the check, please?", o:["麻烦买单。","麻烦加点水。"], tip:"check（美式）就是 bill，账单。", say:"Sure, I will be right back with it." },
-      { en:"Is this dish spicy?", o:["这道菜辣吗？","这道菜贵吗？"], tip:"spicy 辣，贵是 expensive。", say:"A little. We can make it mild for you." },
-      { en:"Can I get that without onions?", o:["那份能不放洋葱吗？","那份能不放蒜吗？"], tip:"onion 洋葱，蒜是 garlic。", say:"Of course, I will tell the kitchen." },
-      { en:"We would like to split the bill.", o:["我们想分开结账。","我们想分着点菜。"], tip:"split the bill 是分开付钱。", say:"No problem. Separate checks?" },
-      { en:"Do you have anything vegetarian?", o:["有素食的菜吗？","有甜品吗？"], tip:"vegetarian 素食的。", say:"Yes, the mushroom pasta is vegetarian." },
-      { en:"How long is the wait?", o:["要等多久？","要等多少人？"], tip:"wait 这里指等待时间。", say:"About twenty minutes." },
-      { en:"Could I get a refill on my coffee?", o:["我的咖啡能续杯吗？","我的咖啡能打包吗？"], tip:"refill 续杯，打包是 to go。", say:"Of course, no charge." },
-      { en:"Is the tip included?", o:["小费算在里面了吗？","税算在里面了吗？"], tip:"tip 小费，税是 tax。", say:"No, tipping is optional." },
-      { en:"I ordered the steak, but this is fish.", o:["我点的是牛排，上来的却是鱼。","我点的是鱼，上来的却是牛排。"], tip:"order 是点（菜）。", say:"I am so sorry. Let me fix that right away." },
-      { en:"Can we sit outside?", o:["我们能坐外面吗？","我们能坐窗边吗？"], tip:"outside 外面，窗边是 by the window。", say:"Yes, the patio is open." },
-      { en:"Do you take reservations?", o:["可以订位吗？","可以收现金吗？"], tip:"reservation 预订。", say:"Yes, for parties of four or more." }
+      { en:"Do you have a table for two?", cn:"有两人桌吗？", r:["Right this way, please.","Yes, the two-person set menu is thirty dollars."], tip:"table for two 两人桌，套餐是 set menu。" },
+      { en:"What is today's special?", cn:"今天的特色菜是什么？", r:["Today's special is grilled salmon.","Tonight's wine special is house red."], tip:"special 指今日特色菜。" },
+      { en:"Could we get the check, please?", cn:"麻烦买单。", r:["Sure, I will be right back with it.","Of course, I will refill your water."], tip:"check（美式）就是 bill，账单。" },
+      { en:"Is this dish spicy?", cn:"这道菜辣吗？", r:["A little. We can make it mild for you.","It is twenty-eight dollars."], tip:"spicy 辣，贵是 expensive。" },
+      { en:"Can I get that without onions?", cn:"那份能不放洋葱吗？", r:["Of course, I will tell the kitchen.","Sure, we can leave out the garlic for you."], tip:"onion 洋葱，蒜是 garlic。" },
+      { en:"We would like to split the bill.", cn:"我们想分开结账。", r:["No problem. Separate checks?","Sure, here are two menus."], tip:"split the bill 是分开付钱。" },
+      { en:"Do you have anything vegetarian?", cn:"有素食的菜吗？", r:["Yes, the mushroom pasta is vegetarian.","Yes, we have chocolate cake for dessert."], tip:"vegetarian 素食的。" },
+      { en:"How long is the wait?", cn:"要等多久？", r:["About twenty minutes.","There are about twenty people waiting."], tip:"wait 这里指等待时间。" },
+      { en:"Could I get a refill on my coffee?", cn:"我的咖啡能续杯吗？", r:["Of course, no charge.","Of course, I will pack it for you."], tip:"refill 续杯，打包是 to go。" },
+      { en:"Is the tip included?", cn:"小费算在里面了吗？", r:["No, tipping is optional.","Yes, the tax is included."], tip:"tip 小费，税是 tax。" },
+      { en:"I ordered the steak, but this is fish.", cn:"我点的是牛排，上来的却是鱼。", r:["I am so sorry. Let me fix that right away.","I am so sorry. So you wanted the fish?"], tip:"order 是点（菜），先听清他点的到底是哪道。" },
+      { en:"Can we sit outside?", cn:"我们能坐外面吗？", r:["Yes, the patio is open.","Yes, the table by the window is free."], tip:"outside 外面，窗边是 by the window。" },
+      { en:"Do you take reservations?", cn:"可以订位吗？", r:["Yes, for parties of four or more.","Yes, we accept cash and cards."], tip:"reservation 预订。" }
     ]},
     { name:"咖啡店", role:"你是咖啡师", who:"顾客", items:[
-      { en:"Can I get a flat white with oat milk?", o:["一杯燕麦奶的澳白。","一杯燕麦拿铁。"], tip:"flat white 澳白，oat milk 燕麦奶。", say:"Sure, anything else?" },
-      { en:"Is this for here or to go?", o:["在这儿喝还是带走？","现在喝还是晚点喝？"], tip:"for here or to go 是堂食还是外带。", say:"For here, please." },
-      { en:"Could I get that decaf?", o:["那杯能做低因吗？","那杯能做冰的吗？"], tip:"decaf 低因咖啡，冰的是 iced。", say:"Yes, no problem." },
-      { en:"Can I get a large?", o:["能要大杯吗？","能给个袋子吗？"], tip:"large 大杯。", say:"Sure, large is fifty cents more." },
-      { en:"Do you have any sugar-free syrup?", o:["有无糖糖浆吗？","有免费糖浆吗？"], tip:"sugar-free 无糖，free 才是免费。", say:"We have vanilla and caramel." },
-      { en:"Can you make it extra hot?", o:["能做烫一点吗？","能做甜一点吗？"], tip:"extra hot 更热，更甜是 sweeter。", say:"Sure, I will steam it a bit longer." },
-      { en:"Do you have Wi-Fi?", o:["有 Wi-Fi 吗？","有洗手间吗？"], tip:"Wi-Fi 是无线网，洗手间是 restroom。", say:"Yes, the password is on the board." },
-      { en:"I would like a blueberry muffin.", o:["我要一个蓝莓玛芬。","我要一个蓝莓派。"], tip:"muffin 玛芬蛋糕，pie 是派。", say:"Coming right up." },
-      { en:"Is there a loyalty card?", o:["有集点卡吗？","有会员折扣吗？"], tip:"loyalty card 集点卡。", say:"Yes, the tenth drink is free." },
-      { en:"Could you leave room for milk?", o:["能留点空间加奶吗？","能多加点奶吗？"], tip:"leave room 是留出空位。", say:"Sure, I will leave some space." }
+      { en:"Can I get a flat white with oat milk?", cn:"一杯燕麦奶的澳白。", r:["Sure, anything else?","Sure, one oat latte, anything else?"], tip:"flat white 澳白，oat milk 燕麦奶。" },
+      { en:"Is this for here or to go?", cn:"在这儿喝还是带走？", r:["For here, please.","I will have it later, thanks."], tip:"for here or to go 是堂食还是外带。" },
+      { en:"Could I get that decaf?", cn:"那杯能做低因吗？", r:["Yes, no problem.","Yes, we can make it iced."], tip:"decaf 低因咖啡，冰的是 iced。" },
+      { en:"Can I get a large?", cn:"能要大杯吗？", r:["Sure, large is fifty cents more.","Sure, here is a bag."], tip:"large 大杯。" },
+      { en:"Do you have any sugar-free syrup?", cn:"有无糖糖浆吗？", r:["We have vanilla and caramel.","Yes, the syrup is free of charge."], tip:"sugar-free 无糖，free 才是免费。" },
+      { en:"Can you make it extra hot?", cn:"能做烫一点吗？", r:["Sure, I will steam it a bit longer.","Sure, I will add more sugar."], tip:"extra hot 更热，更甜是 sweeter。" },
+      { en:"Do you have Wi-Fi?", cn:"有 Wi-Fi 吗？", r:["Yes, the password is on the board.","Yes, the restroom is just around the corner."], tip:"Wi-Fi 是无线网，洗手间是 restroom。" },
+      { en:"I would like a blueberry muffin.", cn:"我要一个蓝莓玛芬。", r:["Coming right up.","One blueberry pie, coming right up."], tip:"muffin 玛芬蛋糕，pie 是派。" },
+      { en:"Is there a loyalty card?", cn:"有集点卡吗？", r:["Yes, the tenth drink is free.","Yes, members get ten percent off."], tip:"loyalty card 集点卡。" },
+      { en:"Could you leave room for milk?", cn:"能留点空间加奶吗？", r:["Sure, I will leave some space.","Sure, I will add extra milk."], tip:"leave room 是留出空位。" }
     ]},
     { name:"机场值机", role:"你是值机柜台工作人员", who:"旅客", items:[
-      { en:"Would you like a window or an aisle seat?", o:["要靠窗还是靠过道的座位？","要窗边的房间还是过道的房间？"], tip:"aisle seat 过道座位。", say:"A window seat, please." },
-      { en:"Do you have any bags to check?", o:["有行李要托运吗？","有行李要寄存吗？"], tip:"check 在这里是托运。", say:"Just this one." },
-      { en:"May I see your passport and boarding pass?", o:["能看下护照和登机牌吗？","能看下护照和身份证吗？"], tip:"boarding pass 登机牌。", say:"Here you go." },
-      { en:"How many bags are you checking?", o:["您托运几件行李？","您随身带几件行李？"], tip:"check 托运，随身的是 carry-on。", say:"Two, please." },
-      { en:"Your flight has been delayed by two hours.", o:["您的航班延误两小时。","您的航班提前两小时。"], tip:"delay 延误，提前是 bring forward。", say:"Oh no. Will I still make my connection?" },
-      { en:"Do you prefer an earlier or a later flight?", o:["想改早一班还是晚一班？","想坐前面还是坐后面？"], tip:"flight 航班，座位是 seat。", say:"An earlier one, if possible." },
-      { en:"Please place your laptop in a separate bin.", o:["请把电脑单独放一个筐里。","请把电脑关机。"], tip:"bin 是安检的筐。", say:"Sure." },
-      { en:"Do you have any liquids over 100 ml?", o:["有超过 100 毫升的液体吗？","有超过 100 克的行李吗？"], tip:"liquid 液体。", say:"No, they are all small." },
-      { en:"The gate has changed to B12.", o:["登机口改成 B12 了。","座位号改成 B12 了。"], tip:"gate 登机口。", say:"Thanks for letting me know." },
-      { en:"Are you travelling alone?", o:["您一个人出行吗？","您一个人住吗？"], tip:"travel 出行，独居是 live alone。", say:"Yes, just me." },
-      { en:"Would you like to upgrade to business class?", o:["要升到商务舱吗？","要换成靠窗座位吗？"], tip:"upgrade 升舱。", say:"How much would that cost?" }
+      { en:"Would you like a window or an aisle seat?", cn:"要靠窗还是靠过道的座位？", r:["A window seat, please.","A room by the window, please."], tip:"aisle seat 过道座位。" },
+      { en:"Do you have any bags to check?", cn:"有行李要托运吗？", r:["Just this one.","No, I have left them in storage."], tip:"check 在这里是托运。" },
+      { en:"May I see your passport and boarding pass?", cn:"能看下护照和登机牌吗？", r:["Here you go.","Here is my ID card."], tip:"boarding pass 登机牌。" },
+      { en:"How many bags are you checking?", cn:"您托运几件行李？", r:["Two, please.","Two carry-ons, I think."], tip:"check 托运，随身的是 carry-on。" },
+      { en:"Your flight has been delayed by two hours.", cn:"您的航班延误两小时。", r:["Oh no. Will I still make my connection?","Great, so we leave two hours earlier."], tip:"delay 延误，提前是 bring forward。" },
+      { en:"Do you prefer an earlier or a later flight?", cn:"想改早一班还是晚一班？", r:["An earlier one, if possible.","A seat at the front, if possible."], tip:"flight 航班，座位是 seat。" },
+      { en:"Please place your laptop in a separate bin.", cn:"请把电脑单独放一个筐里。", r:["Sure.","Sure, I will turn it off now."], tip:"bin 是安检的筐。" },
+      { en:"Do you have any liquids over 100 ml?", cn:"有超过 100 毫升的液体吗？", r:["No, they are all small.","No, they are all under 100 grams."], tip:"liquid 液体。" },
+      { en:"The gate has changed to B12.", cn:"登机口改成 B12 了。", r:["Thanks for letting me know.","Thanks, I will move to seat B12."], tip:"gate 登机口。" },
+      { en:"Are you travelling alone?", cn:"您一个人出行吗？", r:["Yes, just me.","Yes, I live alone."], tip:"travel 出行，独居是 live alone。" },
+      { en:"Would you like to upgrade to business class?", cn:"要升到商务舱吗？", r:["How much would that cost?","Yes, a window seat would be nice."], tip:"upgrade 升舱。" }
     ]},
     { name:"出租车", role:"你是出租车司机", who:"乘客", items:[
-      { en:"Could you take me to the airport?", o:["能带我去机场吗？","能带我去码头吗？"], tip:"airport 机场，码头是 dock。", say:"Sure, hop in." },
-      { en:"How much is it to the city centre?", o:["到市中心多少钱？","到市中心多久？"], tip:"how much 问价钱，how long 问时间。", say:"About thirty dollars on the meter." },
-      { en:"Can you stop at the next corner?", o:["能在下一个路口停吗？","能在下一个加油站停吗？"], tip:"corner 路口。", say:"No problem." },
-      { en:"Do you take credit cards?", o:["能刷信用卡吗？","能收现金吗？"], tip:"credit card 信用卡。", say:"Sorry, cash only." },
-      { en:"I am in a hurry. Can you take the highway?", o:["我赶时间，能走高速吗？","我不急，能走小路吗？"], tip:"in a hurry 赶时间，highway 高速。", say:"Sure, that is faster at this hour." },
-      { en:"Could you turn on the meter?", o:["能打表吗？","能开空调吗？"], tip:"meter 计价器。", say:"It is already on." },
-      { en:"Is it within walking distance?", o:["走路能到吗？","开车能到吗？"], tip:"within walking distance 步行可达。", say:"No, you had better take a cab." },
-      { en:"Do you mind if I open the window?", o:["介意我开窗吗？","介意我抽烟吗？"], tip:"open the window 开窗。", say:"Not at all." },
-      { en:"Keep the change.", o:["不用找零了。","请找一下零钱。"], tip:"keep the change 零钱不用找。", say:"Thank you, have a good night." }
+      { en:"Could you take me to the airport?", cn:"能带我去机场吗？", r:["Sure, hop in.","Sure, I will take you to the harbour."], tip:"airport 机场，码头是 dock / harbour。" },
+      { en:"How much is it to the city centre?", cn:"到市中心多少钱？", r:["About thirty dollars on the meter.","About thirty minutes."], tip:"how much 问价钱，how long 问时间。" },
+      { en:"Can you stop at the next corner?", cn:"能在下一个路口停吗？", r:["No problem.","No problem, I will pull into the petrol station."], tip:"corner 路口。" },
+      { en:"Do you take credit cards?", cn:"能刷信用卡吗？", r:["Sorry, cash only.","Sorry, I do not accept cash."], tip:"credit card 信用卡。" },
+      { en:"I am in a hurry. Can you take the highway?", cn:"我赶时间，能走高速吗？", r:["Sure, that is faster at this hour.","Sure, I will take the back roads."], tip:"in a hurry 赶时间，highway 高速。" },
+      { en:"Could you turn on the meter?", cn:"能打表吗？", r:["It is already on.","Sure, the air conditioning is on now."], tip:"meter 计价器。" },
+      { en:"Is it within walking distance?", cn:"走路能到吗？", r:["No, you had better take a cab.","Yes, you can drive there in ten minutes."], tip:"within walking distance 步行可达。" },
+      { en:"Do you mind if I open the window?", cn:"介意我开窗吗？", r:["Not at all.","Sorry, no smoking in the car."], tip:"open the window 开窗。" },
+      { en:"Keep the change.", cn:"不用找零了。", r:["Thank you, have a good night.","Here is your change."], tip:"keep the change 零钱不用找。" }
     ]},
     { name:"商场购物", role:"你是店员", who:"顾客", items:[
-      { en:"Can I try this on?", o:["我能试穿吗？","我能退掉这个吗？"], tip:"try on 试穿，退货是 return。", say:"Sure, the fitting room is over there." },
-      { en:"Do you have this in a smaller size?", o:["有小一码的吗？","有便宜一点的吗？"], tip:"size 尺码，便宜是 cheaper。", say:"Let me check the back." },
-      { en:"Is this on sale?", o:["这个打折吗？","这个有现货吗？"], tip:"on sale 打折，in stock 有货。", say:"Yes, thirty percent off." },
-      { en:"Can I get a refund?", o:["能退款吗？","能换货吗？"], tip:"refund 退款，换货是 exchange。", say:"With the receipt, yes." },
-      { en:"Where is the fitting room?", o:["试衣间在哪？","收银台在哪？"], tip:"fitting room 试衣间，收银台是 checkout。", say:"Right behind you." },
-      { en:"Do you accept Alipay?", o:["能用支付宝吗？","能用积分吗？"], tip:"Alipay 支付宝。", say:"Yes, just scan here." },
-      { en:"What material is this made of?", o:["这是什么材质？","这是什么牌子的？"], tip:"material 材质，牌子是 brand。", say:"It is one hundred percent cotton." },
-      { en:"Is the price tax-inclusive?", o:["这个价格含税吗？","这个价格含运费吗？"], tip:"tax-inclusive 含税。", say:"Yes, the tag shows the final price." }
+      { en:"Can I try this on?", cn:"我能试穿吗？", r:["Sure, the fitting room is over there.","Sure, do you have the receipt?"], tip:"try on 试穿，退货是 return。" },
+      { en:"Do you have this in a smaller size?", cn:"有小一码的吗？", r:["Let me check the back.","This is the cheapest one we have."], tip:"size 尺码，便宜是 cheaper。" },
+      { en:"Is this on sale?", cn:"这个打折吗？", r:["Yes, thirty percent off.","Yes, we have it in stock."], tip:"on sale 打折，in stock 有货。" },
+      { en:"Can I get a refund?", cn:"能退款吗？", r:["With the receipt, yes.","Yes, you can exchange it for another size."], tip:"refund 退款，换货是 exchange。" },
+      { en:"Where is the fitting room?", cn:"试衣间在哪？", r:["Right behind you.","The checkout is on the ground floor."], tip:"fitting room 试衣间，收银台是 checkout。" },
+      { en:"Do you accept Alipay?", cn:"能用支付宝吗？", r:["Yes, just scan here.","Yes, you can use your points."], tip:"Alipay 支付宝。" },
+      { en:"What material is this made of?", cn:"这是什么材质？", r:["It is one hundred percent cotton.","It is made by a local brand."], tip:"material 材质，牌子是 brand。" },
+      { en:"Is the price tax-inclusive?", cn:"这个价格含税吗？", r:["Yes, the tag shows the final price.","Yes, delivery is free."], tip:"tax-inclusive 含税。" }
     ]},
     { name:"药房", role:"你是药师", who:"顾客", items:[
-      { en:"Do you have anything for a sore throat?", o:["有治喉咙痛的吗？","有治牙痛的吗？"], tip:"sore throat 喉咙痛。", say:"These lozenges should help." },
-      { en:"Do I need a prescription for this?", o:["这个需要处方吗？","这个需要预约吗？"], tip:"prescription 处方。", say:"No, it is over the counter." },
-      { en:"How many times a day should I take it?", o:["一天吃几次？","一次吃几片？"], tip:"how many times a day 问一天几次。", say:"Three times a day after meals." },
-      { en:"Does it cause drowsiness?", o:["吃了会犯困吗？","吃了会拉肚子吗？"], tip:"drowsiness 嗜睡、犯困。", say:"Yes, it may make you sleepy." },
-      { en:"Is this safe for children?", o:["小孩能吃吗？","孕妇能吃吗？"], tip:"children 小孩。", say:"This one is for adults only." },
-      { en:"Should I take it with food?", o:["要随餐吃吗？","要空腹吃吗？"], tip:"with food 随餐，空腹是 on an empty stomach。", say:"Yes, with meals." },
-      { en:"Do you have a generic version?", o:["有同成分的便宜版本吗？","有进口版本吗？"], tip:"generic 指同成分的通用名药，通常更便宜。", say:"Yes, it is half the price." }
+      { en:"Do you have anything for a sore throat?", cn:"有治喉咙痛的吗？", r:["These lozenges should help.","This gel is good for toothache."], tip:"sore throat 喉咙痛。" },
+      { en:"Do I need a prescription for this?", cn:"这个需要处方吗？", r:["No, it is over the counter.","Yes, you need to book an appointment."], tip:"prescription 处方。" },
+      { en:"How many times a day should I take it?", cn:"一天吃几次？", r:["Three times a day after meals.","Three tablets each time."], tip:"how many times a day 问一天几次，一次几片是 how many tablets each time。" },
+      { en:"Does it cause drowsiness?", cn:"吃了会犯困吗？", r:["Yes, it may make you sleepy.","Yes, it may upset your stomach."], tip:"drowsiness 嗜睡、犯困。" },
+      { en:"Is this safe for children?", cn:"小孩能吃吗？", r:["This one is for adults only.","It is not recommended for pregnant women."], tip:"children 小孩；孕妇是 pregnant women。" },
+      { en:"Should I take it with food?", cn:"要随餐吃吗？", r:["Yes, with meals.","Yes, take it on an empty stomach."], tip:"with food 随餐，空腹是 on an empty stomach。" },
+      { en:"Do you have a generic version?", cn:"有同成分的便宜版本吗？", r:["Yes, it is half the price.","Yes, we have the imported one."], tip:"generic 指同成分的通用名药，通常更便宜。" }
     ]},
     { name:"电话客服", role:"你是客服", who:"客户", items:[
-      { en:"Can I have your account number, please?", o:["能提供一下账号吗？","能提供一下密码吗？"], tip:"account number 账号。", say:"Sure, let me read it to you." },
-      { en:"Would you like to hold?", o:["您愿意稍等一下吗？","您愿意稍后再打来吗？"], tip:"hold 指别挂断、等一下。", say:"Yes, I will hold." },
-      { en:"I will transfer you to the billing department.", o:["我帮您转到账单部门。","我帮您转到物流部门。"], tip:"billing 账单，物流是 shipping。", say:"Thank you." },
-      { en:"Could you repeat that, please?", o:["能再说一遍吗？","能说慢一点吗？"], tip:"repeat 重复，说慢点是 speak slower。", say:"Of course. One more time." },
-      { en:"Is there anything else I can help you with?", o:["还有其他需要帮忙的吗？","还有其他要投诉的吗？"], tip:"这是结束通话前的常用问句。", say:"No, that is all. Thanks." },
-      { en:"I am afraid that item is out of stock.", o:["这件商品缺货了。","这件商品涨价了。"], tip:"out of stock 缺货。", say:"When will it be back in stock?" },
-      { en:"We will process a refund within five business days.", o:["五个工作日内退款。","五个工作日内发货。"], tip:"business days 是工作日。", say:"Got it, thanks." }
+      { en:"Can I have your account number, please?", cn:"能提供一下账号吗？", r:["Sure, let me read it to you.","I would rather not share my password."], tip:"account number 账号。" },
+      { en:"Would you like to hold?", cn:"您愿意稍等一下吗？", r:["Yes, I will hold.","Yes, I will call back later."], tip:"hold 指别挂断、等一下。" },
+      { en:"I will transfer you to the billing department.", cn:"我帮您转到账单部门。", r:["Thank you.","Thank you, the shipping department then."], tip:"billing 账单，物流是 shipping。" },
+      { en:"Could you repeat that, please?", cn:"能再说一遍吗？", r:["Of course. One more time.","Of course, I will speak more slowly."], tip:"repeat 重复，说慢点是 speak slower。" },
+      { en:"Is there anything else I can help you with?", cn:"还有其他需要帮忙的吗？", r:["No, that is all. Thanks.","Yes, I would like to make a complaint."], tip:"这是结束通话前的常用问句。" },
+      { en:"I am afraid that item is out of stock.", cn:"这件商品缺货了。", r:["When will it be back in stock?","Why did the price go up?"], tip:"out of stock 缺货。" },
+      { en:"We will process a refund within five business days.", cn:"五个工作日内退款。", r:["Got it, thanks.","Got it, so it ships in five days."], tip:"business days 是工作日。" }
     ]},
     { name:"房产中介", role:"你是房产中介", who:"租客", items:[
-      { en:"How much is the rent per month?", o:["月租多少？","押金多少？"], tip:"rent 租金，押金是 deposit。", say:"It is two thousand a month." },
-      { en:"Are the utilities included?", o:["水电费包含在内吗？","网费包含在内吗？"], tip:"utilities 指水、电、燃气这些。", say:"Water and gas are included." },
-      { en:"How long is the lease?", o:["租期多长？","离这儿多远？"], tip:"lease 租约。", say:"Usually one year." },
-      { en:"Does it come furnished?", o:["带家具吗？","带车位吗？"], tip:"furnished 带家具的。", say:"Yes, fully furnished." },
-      { en:"Is the neighbourhood safe at night?", o:["这附近晚上安全吗？","这附近晚上吵吗？"], tip:"safe 安全，吵是 noisy。", say:"Yes, it is a quiet area." },
-      { en:"Can I view the flat this weekend?", o:["这周末能看房吗？","这周末能签合同吗？"], tip:"view the flat 看房（英式 flat 就是公寓）。", say:"Sure, Saturday morning works." }
+      { en:"How much is the rent per month?", cn:"月租多少？", r:["It is two thousand a month.","The deposit is two thousand."], tip:"rent 租金，押金是 deposit。" },
+      { en:"Are the utilities included?", cn:"水电费包含在内吗？", r:["Water and gas are included.","Yes, the internet is included."], tip:"utilities 指水、电、燃气这些。" },
+      { en:"How long is the lease?", cn:"租期多长？", r:["Usually one year.","It is about one kilometre from here."], tip:"lease 租约。" },
+      { en:"Does it come furnished?", cn:"带家具吗？", r:["Yes, fully furnished.","Yes, it comes with a parking space."], tip:"furnished 带家具的。" },
+      { en:"Is the neighbourhood safe at night?", cn:"这附近晚上安全吗？", r:["Yes, it is a quiet area.","Yes, it can get noisy at night."], tip:"safe 安全，吵是 noisy。" },
+      { en:"Can I view the flat this weekend?", cn:"这周末能看房吗？", r:["Sure, Saturday morning works.","Sure, we can sign the contract on Saturday."], tip:"view the flat 看房（英式 flat 就是公寓）。" }
     ]},
     { name:"景点导游", role:"你是导游", who:"游客", items:[
-      { en:"What time does the museum close?", o:["博物馆几点关门？","博物馆几点开门？"], tip:"close 关门，开门是 open。", say:"At six." },
-      { en:"Is photography allowed inside?", o:["里面能拍照吗？","里面能吃东西吗？"], tip:"photography 拍照。", say:"No flash, though." },
-      { en:"How much is the entrance fee?", o:["门票多少钱？","停车费多少钱？"], tip:"entrance fee 门票。", say:"Twenty dollars for adults." },
-      { en:"Is there a guided tour in English?", o:["有英文讲解的团吗？","有英文手册吗？"], tip:"guided tour 有讲解的游览团。", say:"Yes, at ten and two." },
-      { en:"Where can I buy souvenirs?", o:["哪儿能买纪念品？","哪儿能买零食？"], tip:"souvenir 纪念品。", say:"The gift shop is by the exit." }
+      { en:"What time does the museum close?", cn:"博物馆几点关门？", r:["At six.","It opens at nine."], tip:"close 关门，开门是 open。" },
+      { en:"Is photography allowed inside?", cn:"里面能拍照吗？", r:["No flash, though.","Sorry, no food or drinks inside."], tip:"photography 拍照。" },
+      { en:"How much is the entrance fee?", cn:"门票多少钱？", r:["Twenty dollars for adults.","Parking is ten dollars a day."], tip:"entrance fee 门票。" },
+      { en:"Is there a guided tour in English?", cn:"有英文讲解的团吗？", r:["Yes, at ten and two.","Yes, we have an English brochure."], tip:"guided tour 有讲解的游览团；手册是 brochure。" },
+      { en:"Where can I buy souvenirs?", cn:"哪儿能买纪念品？", r:["The gift shop is by the exit.","There is a snack bar by the exit."], tip:"souvenir 纪念品。" }
     ]},
     { name:"办公室", role:"你是同事", who:"同事", items:[
-      { en:"Can you send me the file by Friday?", o:["周五前把文件发我？","周五前把费用结一下？"], tip:"file 文件，费用是 fee。", say:"Sure, I will send it today." },
-      { en:"Are you free for a quick call at three?", o:["三点能快速通个电话吗？","三点有空一起吃饭吗？"], tip:"quick call 简短通话。", say:"Yes, three works." },
-      { en:"Could you take a look at my slides?", o:["能帮我看下我的幻灯片吗？","能帮我看下我的机票吗？"], tip:"slides 幻灯片。", say:"Of course, send them over." },
-      { en:"Let us push the meeting to next week.", o:["把会议推到下周吧。","把会议提前到下周吧。"], tip:"push ... to 是往后推。", say:"Works for me." }
+      { en:"Can you send me the file by Friday?", cn:"周五前把文件发我？", r:["Sure, I will send it today.","Sure, I will pay the fee today."], tip:"file 文件，费用是 fee。" },
+      { en:"Are you free for a quick call at three?", cn:"三点能快速通个电话吗？", r:["Yes, three works.","Yes, let us grab lunch at three."], tip:"quick call 简短通话。" },
+      { en:"Could you take a look at my slides?", cn:"能帮我看下我的幻灯片吗？", r:["Of course, send them over.","Of course, I will check your ticket."], tip:"slides 幻灯片。" },
+      { en:"Let us push the meeting to next week.", cn:"把会议推到下周吧。", r:["Works for me.","Great, so it is earlier, next week?"], tip:"push ... to 是往后推。" }
     ]}
   ];
 
@@ -313,7 +321,7 @@ button{font:inherit;border:none;background:none;cursor:pointer;color:inherit}
   SCENES.forEach(function(sc, si){
     sc.items.forEach(function(it, ii){
       POOL.push({ id: si + "-" + ii, scene: sc.name, role: sc.role, who: sc.who,
-        en: it.en, opts: it.o.slice(), tip: it.tip, say: it.say });
+        en: it.en, cn: it.cn, replies: it.r.slice(), tip: it.tip });
     });
   });
   var BY_ID = {};
@@ -360,7 +368,7 @@ button{font:inherit;border:none;background:none;cursor:pointer;color:inherit}
     return fresh.concat(old).slice(0, DAILY);
   }
 
-  // ---------- 朗读：先试浏览器自带 TTS，失败自动换在线音频 ----------
+  // ---------- 朗读 ----------
   var voice = null, ttsAudio = null, speakSeq = 0;
 
   function pickVoice(){
@@ -377,21 +385,15 @@ button{font:inherit;border:none;background:none;cursor:pointer;color:inherit}
     voice = pickVoice();
   }
 
-  function ttsFailed(){
-    toast("这台设备的浏览器读不出来，已改用在线发音");
-  }
-
-  function fallbackSpeak(text, quiet){
+  function fallbackSpeak(text){
     try {
       if (ttsAudio){ ttsAudio.pause(); ttsAudio = null; }
       ttsAudio = new Audio("https://dict.youdao.com/dictvoice?type=2&audio=" + encodeURIComponent(text));
       var p = ttsAudio.play();
-      if (p && p.catch){
-        p.catch(function(){ if (!quiet) toast("语音播放失败，检查下网络，或换个浏览器（Chrome）试试"); });
-      }
-      if (!quiet) ttsFailed();
+      if (p && p.catch){ p.catch(function(){ toast("语音播放失败，检查下网络，或换个浏览器（Chrome）试试"); }); }
+      toast("这台设备的浏览器读不出来，已改用在线发音");
     } catch(e){
-      if (!quiet) toast("语音播放失败，换个浏览器（Chrome）试试");
+      toast("语音播放失败，换个浏览器（Chrome）试试");
     }
   }
 
@@ -461,12 +463,12 @@ button{font:inherit;border:none;background:none;cursor:pointer;color:inherit}
     el("roleTag").textContent = q.role;
     el("whoName").textContent = q.who;
     el("enLine").textContent = q.en;
-    el("enLine").classList.remove("hiddenText");
-    el("btnHide").textContent = "🙈 隐藏原文";
+    el("enLine").classList.add("hiddenText");
+    el("btnHide").textContent = "👀 显示原文";
     el("reward").hidden = true;
     el("micOut").textContent = "";
 
-    var opts = q.opts.slice();
+    var opts = q.replies.slice();
     var r = mulberry32(hashStr(q.id + S.i + dkey()));
     if (r() < 0.5) opts.reverse();
 
@@ -478,7 +480,7 @@ button{font:inherit;border:none;background:none;cursor:pointer;color:inherit}
       var k = document.createElement("span"); k.className = "key"; k.textContent = i === 0 ? "A" : "B";
       var s = document.createElement("span"); s.className = "txt"; s.textContent = t;
       b.appendChild(k); b.appendChild(s);
-      b.dataset.ok = (t === q.opts[0]) ? "1" : "0";
+      b.dataset.ok = (t === q.replies[0]) ? "1" : "0";
       b.addEventListener("click", function(){ answer(b, q); });
       box.appendChild(b);
     });
@@ -504,12 +506,14 @@ button{font:inherit;border:none;background:none;cursor:pointer;color:inherit}
 
     el("verdict").textContent = ok ? "✓ 答对了" : "✗ 记一下这个";
     el("verdict").className = "verdict " + (ok ? "ok" : "bad");
+    el("origEn").textContent = "“" + q.en + "”";
+    el("origCn").textContent = q.cn;
     el("tip").textContent = q.tip;
-    el("sayText").textContent = q.say;
+    el("sayText").textContent = q.replies[0];
     el("micOut").textContent = "";
     el("reward").hidden = false;
     el("btnNext").textContent = (S.i === S.ids.length - 1) ? "看结果 →" : "下一题 →";
-    if (ok) speak(q.say);
+    if (ok) speak(q.replies[0]);
   }
 
   function next(){
@@ -534,7 +538,7 @@ button{font:inherit;border:none;background:none;cursor:pointer;color:inherit}
         var q = BY_ID[id];
         var d = document.createElement("div"); d.className = "wrongItem";
         var a = document.createElement("div"); a.className = "w-en"; a.textContent = q.en;
-        var b = document.createElement("div"); b.className = "w-cn"; b.textContent = q.scene + " · " + q.opts[0];
+        var b = document.createElement("div"); b.className = "w-cn"; b.textContent = q.cn;
         d.appendChild(a); d.appendChild(b);
         wl.appendChild(d);
       });
