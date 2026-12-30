@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<title>场景口语 · 每天 20 题</title>
+<style>
+:root{
+  --bg:#eef2f6; --card:#fff; --ink:#14161a; --muted:#6b7280; --line:#e6e9ee;
+  --brand:#0f766e; --brand-soft:#e3f2ef; --ok:#15803d; --ok-soft:#e6f6ea;
+  --bad:#b91c1c; --bad-soft:#fdeaea;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;}
+.app{max-width:580px;margin:0 auto;padding:16px 14px 34px;min-height:100vh}
+.top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+.title{font-weight:800;font-size:18px;letter-spacing:.2px}
+.sub{font-size:12px;color:var(--muted)}
+.pill{background:var(--brand-soft);color:var(--brand);font-size:12px;font-weight:700;
+  padding:6px 11px;border-radius:999px;white-space:nowrap}
+.card{background:var(--card);border-radius:20px;padding:18px;border:1px solid var(--line);
+  box-shadow:0 1px 2px rgba(16,24,40,.04),0 10px 28px rgba(16,24,40,.05);margin-bottom:14px}
+.muted-sm{font-size:12px;color:var(--muted)}
+.big{font-size:42px;font-weight:800;line-height:1.05;letter-spacing:-1px}
+.big .slash{font-size:20px;color:var(--muted);font-weight:600}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.row-space{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gap{gap:8px}
+.barwrap{height:8px;background:#e9edf2;border-radius:999px;overflow:hidden;margin:14px 0 10px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#14b8a6,#0f766e);border-radius:999px;transition:width .3s}
+.flex1{flex:1}
+button{font:inherit;border:none;background:none;cursor:pointer;color:inherit}
+.primary{background:var(--brand);color:#fff;font-weight:700;padding:13px 20px;border-radius:14px;
+  box-shadow:0 6px 16px rgba(15,118,110,.25);transition:transform .1s}
+.primary:active{transform:scale(.97)}
+.primary.wide{display:block;width:100%;margin-top:14px}
+.chip{background:#f1f4f8;border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:600;color:#374151}
+.chip:active{background:#e6ebf1}
+.ghost{padding:6px 10px;font-size:18px;color:var(--muted)}
+.h{font-weight:700;font-size:14px;margin-bottom:8px}
+.tips p{margin:4px 0;font-size:14px;color:#4b5563}
+.seg{display:flex;background:#eef2f6;border-radius:12px;padding:4px;gap:4px;margin-bottom:12px}
+.seg button{flex:1;padding:8px 0;border-radius:9px;font-size:14px;font-weight:600;color:#4b5563}
+.seg button.on{background:#fff;color:var(--brand);box-shadow:0 1px 3px rgba(16,24,40,.12)}
+.switchrow{display:flex;align-items:center;gap:10px;font-size:14px;color:#374151}
+.switchrow input{width:20px;height:20px;accent-color:var(--brand)}
+.topbar{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.counter{font-size:13px;font-weight:700;color:var(--muted);min-width:44px;text-align:right}
+.tag{background:var(--brand-soft);color:var(--brand);font-size:12px;font-weight:700;padding:5px 10px;border-radius:8px}
+.tag.ghost{background:#f1f4f8;color:#4b5563}
+.who{font-size:13px;color:var(--muted);margin:14px 0 4px}
+.line{font-size:24px;font-weight:700;line-height:1.35;letter-spacing:.2px;margin-bottom:12px;word-break:break-word}
+.line.hiddenText{color:transparent;text-shadow:0 0 14px rgba(0,0,0,.45);user-select:none}
+.qtext{font-size:14px;font-weight:700;color:#374151;margin:16px 0 10px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;padding:14px 16px;
+  border:1.5px solid var(--line);border-radius:14px;background:#fbfcfe;font-size:16px;
+  transition:border-color .15s,background .15s}
+.opt .key{flex:0 0 26px;height:26px;border-radius:8px;background:#e9edf2;color:#4b5563;
+  font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.opt:active{background:#eef2f7}
+.opt.locked{pointer-events:none}
+.opt.correct{border-color:#16a34a;background:var(--ok-soft)}
+.opt.correct .key{background:#16a34a;color:#fff}
+.opt.wrong{border-color:#dc2626;background:var(--bad-soft)}
+.opt.wrong .key{background:#dc2626;color:#fff}
+.verdict{font-weight:800;font-size:15px;margin-bottom:10px}
+.verdict.ok{color:var(--ok)}
+.verdict.bad{color:var(--bad)}
+.tip{font-size:14px;color:#374151;line-height:1.6}
+.saybox{margin-top:14px;padding:14px;background:#f7f9fc;border-radius:14px;border:1px solid var(--line)}
+.saylabel{font-size:12px;color:var(--muted);margin-bottom:6px}
+.say{font-size:18px;font-weight:700;margin-bottom:10px}
+.micout{font-size:13px;color:#4b5563;margin-top:8px;min-height:0}
+.center{text-align:center}
+.big2{font-size:46px;font-weight:800;letter-spacing:-1px}
+.wrongItem{padding:10px 0;border-bottom:1px dashed var(--line)}
+.wrongItem:last-child{border-bottom:none}
+.w-en{font-weight:700}
+.w-cn{font-size:13px;color:var(--muted)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div>
+      <div class="title">场景口语</div>
+      <div class="sub">每天 20 题 · 先听懂，再开口</div>
+    </div>
+    <div class="pill" id="streakPill">连续 0 天</div>
+  </div>
+
+  <section id="home">
+    <div class="card">
+      <div class="row-space">
+        <div>
+          <div class="muted-sm">今日进度</div>
+          <div class="big"><span id="homeDone">0</span><span class="slash" id="homeTotal">/20</span></div>
+        </div>
+        <button class="primary" id="btnStart">开始练习</button>
+      </div>
+      <div class="barwrap"><div class="bar" id="homeBar"></div></div>
+      <div class="muted-sm" id="homeMeta">共 94 题 · 11 个场景</div>
+    </div>
+
+    <div class="card tips">
+      <div class="h">怎么玩</div>
+      <p>1. 先听对方说一句英文（点 🔊 可以重听，🐢 是慢速）。</p>
+      <p>2. 从两个选项里挑出这句话正确的意思。</p>
+      <p>3. 看完解析，跟着参考回答念一遍 —— 念出来才算练到。</p>
+    </div>
+
+    <div class="card">
+      <div class="h">朗读速度</div>
+      <div class="seg" id="rateSeg">
+        <button data-rate="0.65">慢</button>
+        <button data-rate="0.9">正常</button>
+        <button data-rate="1.15">快</button>
+      </div>
+      <label class="switchrow"><input type="checkbox" id="autoPlay"> <span>每道题自动播放英文</span></label>
+    </div>
+  </section>
+
+  <section id="quiz" hidden>
+    <div class="topbar">
+      <button class="ghost" id="btnQuit">←</button>
+      <div class="barwrap flex1" style="margin:0"><div class="bar" id="qbar"></div></div>
+      <div class="counter" id="counter">1/20</div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <span class="tag" id="sceneTag">酒店前台</span>
+        <span class="tag ghost" id="roleTag">你是酒店前台</span>
+      </div>
+      <div class="who"><span id="whoName">客人</span>说：</div>
+      <div class="line" id="enLine">Do you have a safe?</div>
+      <div class="row gap">
+        <button class="chip" id="btnPlay">🔊 播放</button>
+        <button class="chip" id="btnSlow">🐢 慢速</button>
+        <button class="chip" id="btnHide">🙈 隐藏原文</button>
+      </div>
+      <div class="qtext">这句话是什么意思？</div>
+      <div class="opts" id="opts"></div>
+    </div>
+
+    <div class="card" id="reward" hidden>
+      <div class="verdict" id="verdict">✓ 答对了</div>
+      <div class="tip" id="tip"></div>
+      <div class="saybox">
+        <div class="saylabel">试着这样回</div>
+        <div class="say" id="sayText"></div>
+        <div class="row gap">
+          <button class="chip" id="btnSayPlay">🔊 听一遍</button>
+          <button class="chip" id="btnMic" hidden>🎤 跟读</button>
+        </div>
+        <div class="micout" id="micOut"></div>
+      </div>
+      <button class="primary wide" id="btnNext">下一题 →</button>
+    </div>
+  </section>
+
+  <section id="done" hidden>
+    <div class="card center">
+      <div class="big2" id="doneScore">0/20</div>
+      <div class="muted-sm" id="doneNote">今天的 20 题完成啦</div>
+      <div class="row gap center" style="justify-content:center;margin-top:16px">
+        <button class="chip" id="btnReview">重练错题</button>
+        <button class="primary" id="btnAgain">再来一组</button>
+      </div>
+      <div style="margin-top:12px"><button class="ghost" id="btnHome">回首页</button></div>
+    </div>
+    <div class="card" id="wrongCard" hidden>
+      <div class="h">没听出来的</div>
+      <div id="wrongList"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var DAILY = 20, KEY = "scene-speaking-v1";
+
+  var SCENES = [
+    { name:"酒店前台", role:"你是酒店前台", who:"客人", items:[
+      { en:"Do you have a safe?", o:["你们有没有保险箱？","你们有保安吗？"], tip:"safe 当名词是「保险箱」，保安是 security guard。", say:"Yes, there is a safe in every room." },
+      { en:"Is breakfast included in the rate?", o:["房价里含早餐吗？","房价里含税吗？"], tip:"included 是「包含在内」，含税是 tax included。", say:"Yes, breakfast is included." },
+      { en:"Could I get a late check-out tomorrow?", o:["我明天能晚点退房吗？","我明天能提前入住吗？"], tip:"check-out 退房，check-in 入住。", say:"Sure, we can do 2 p.m. for you." },
+      { en:"Is there a deposit?", o:["需要交押金吗？","需要交停车费吗？"], tip:"deposit 押金，停车费是 parking fee。", say:"Yes, 200 dollars, refundable at check-out." },
+      { en:"The air conditioning is not working.", o:["空调坏了。","暖气坏了。"], tip:"air conditioning 空调，暖气是 heating。", say:"Sorry about that. I will send someone up right away." },
+      { en:"Can you keep my luggage until this afternoon?", o:["能帮我寄存行李到下午吗？","能帮我把行李送到房间吗？"], tip:"keep my luggage 是寄存，送到房间是 send it up to my room。", say:"Of course. We will store it behind the desk." },
+      { en:"Is there a gym in the hotel?", o:["酒店里有健身房吗？","酒店里有游泳池吗？"], tip:"gym 健身房，泳池是 swimming pool。", say:"Yes, on the second floor. It is open 24 hours." },
+      { en:"What is the Wi-Fi password?", o:["Wi-Fi 密码是多少？","房卡密码是多少？"], tip:"Wi-Fi password 是上网密码，房卡是 key card。", say:"It is on the card by the door." },
+      { en:"Could I have one more towel?", o:["能再给我一条毛巾吗？","能再给我一个枕头吗？"], tip:"towel 毛巾，枕头是 pillow。", say:"Sure, I will bring one up." },
+      { en:"I think there is a problem with my bill.", o:["我觉得我的账单有问题。","我觉得我的包有问题。"], tip:"bill 账单，包是 bag。", say:"Let me take a look. What seems to be wrong?" },
+      { en:"Do you have any rooms available for tonight?", o:["今晚还有空房吗？","今晚还有空位吗？"], tip:"room available 是空房。", say:"Let me check. Yes, we have one double room left." },
+      { en:"Is the hotel close to the subway station?", o:["酒店离地铁站近吗？","酒店离火车站近吗？"], tip:"subway 地铁（美式），火车站是 train station。", say:"Yes, about a five-minute walk." },
+      { en:"Can I pay by card?", o:["可以刷卡吗？","可以办卡吗？"], tip:"pay by card 刷卡，办卡是 apply for a card。", say:"Yes, we take Visa and Mastercard." },
+      { en:"Could you book a taxi for me for 7 a.m.?", o:["能帮我订明早七点的车吗？","能帮我订明早七点的机票吗？"], tip:"book a taxi 是叫车，机票是 flight ticket。", say:"Sure, where to?" }
+    ]},
+    { name:"餐厅服务员", role:"你是餐厅服务员", who:"顾客", items:[
+      { en:"Do you have a table for two?", o:["有两人桌吗？","有两人套餐吗？"], tip:"table for two 两人桌，套餐是 set menu。", say:"Right this way, please." },
+      { en:"What is today's special?", o:["今天的特色菜是什么？","今天的特价酒是什么？"], tip:"special 指今日特色菜。", say:"Today's special is grilled salmon." },
+      { en:"Could we get the check, please?", o:["麻烦买单。","麻烦加点水。"], tip:"check（美式）就是 bill，账单。", say:"Sure, I will be right back with it." },
+      { en:"Is this dish spicy?", o:["这道菜辣吗？","这道菜贵吗？"], tip:"spicy 辣，贵是 expensive。", say:"A little. We can make it mild for you." },
+      { en:"Can I get that without onions?", o:["那份能不放洋葱吗？","那份能不放蒜吗？"], tip:"onion 洋葱，蒜是 garlic。", say:"Of course, I will tell the kitchen." },
+      { en:"We would like to split the bill.", o:["我们想分开结账。","我们想分着点菜。"], tip:"split the bill 是分开付钱。", say:"No problem. Separate checks?" },
+      { en:"Do you have anything vegetarian?", o:["有素食的菜吗？","有甜品吗？"], tip:"vegetarian 素食的。", say:"Yes, the mushroom pasta is vegetarian." },
+      { en:"How long is the wait?", o:["要等多久？","要等多少人？"], tip:"wait 这里指等待时间。", say:"About twenty minutes." },
+      { en:"Could I get a refill on my coffee?", o:["我的咖啡能续杯吗？","我的咖啡能打包吗？"], tip:"refill 续杯，打包是 to go。", say:"Of course, no charge." },
+      { en:"Is the tip included?", o:["小费算在里面了吗？","税算在里面了吗？"], tip:"tip 小费，税是 tax。", say:"No, tipping is optional." },
+      { en:"I ordered the steak, but this is fish.", o:["我点的是牛排，上来的却是鱼。","我点的是鱼，上来的却是牛排。"], tip:"order 是点（菜）。", say:"I am so sorry. Let me fix that right away." },
+      { en:"Can we sit outside?", o:["我们能坐外面吗？","我们能坐窗边吗？"], tip:"outside 外面，窗边是 by the window。", say:"Yes, the patio is open." },
+      { en:"Do you take reservations?", o:["可以订位吗？","可以收现金吗？"], tip:"reservation 预订。", say:"Yes, for parties of four or more." }
+    ]},
+    { name:"咖啡店", role:"你是咖啡师", who:"顾客", items:[
+      { en:"Can I get a flat white with oat milk?", o:["一杯燕麦奶的澳白。","一杯燕麦拿铁。"], tip:"flat white 澳白，oat milk 燕麦奶。", say:"Sure, anything else?" },
+      { en:"Is this for here or to go?", o:["在这儿喝还是带走？","现在喝还是晚点喝？"], tip:"for here or to go 是堂食还是外带。", say:"For here, please." },
+      { en:"Could I get that decaf?", o:["那杯能做低因吗？","那杯能做冰的吗？"], tip:"decaf 低因咖啡，冰的是 iced。", say:"Yes, no problem." },
+      { en:"Can I get a large?", o:["能要大杯吗？","能给个袋子吗？"], tip:"large 大杯。", say:"Sure, large is fifty cents more." },
+      { en:"Do you have any sugar-free syrup?", o:["有无糖糖浆吗？","有免费糖浆吗？"], tip:"sugar-free 无糖，free 才是免费。", say:"We have vanilla and caramel." },
+      { en:"Can you make it extra hot?", o:["能做烫一点吗？","能做甜一点吗？"], tip:"extra hot 更热，更甜是 sweeter。", say:"Sure, I will steam it a bit longer." },
+      { en:"Do you have Wi-Fi?", o:["有 Wi-Fi 吗？","有洗手间吗？"], tip:"Wi-Fi 是无线网，洗手间是 restroom。", say:"Yes, the password is on the board." },
+      { en:"I would like a blueberry muffin.", o:["我要一个蓝莓玛芬。","我要一个蓝莓派。"], tip:"muffin 玛芬蛋糕，pie 是派。", say:"Coming right up." },
+      { en:"Is there a loyalty card?", o:["有集点卡吗？","有会员折扣吗？"], tip:"loyalty card 集点卡。", say:"Yes, the tenth drink is free." },
+      { en:"Could you leave room for milk?", o:["能留点空间加奶吗？","能多加点奶吗？"], tip:"leave room 是留出空位。", say:"Sure, I will leave some space." }
+    ]},
+    { name:"机场值机", role:"你是值机柜台工作人员", who:"旅客", items:[
+      { en:"Would you like a window or an aisle seat?", o:["要靠窗还是靠过道的座位？","要窗边的房间还是过道的房间？"], tip:"aisle seat 过道座位。", say:"A window seat, please." },
+      { en:"Do you have any bags to check?", o:["有行李要托运吗？","有行李要寄存吗？"], tip:"check 在这里是托运。", say:"Just this one." },
+      { en:"May I see your passport and boarding pass?", o:["能看下护照和登机牌吗？","能看下护照和身份证吗？"], tip:"boarding pass 登机牌。", say:"Here you go." },
+      { en:"How many bags are you checking?", o:["您托运几件行李？","您随身带几件行李？"], tip:"check 托运，随身的是 carry-on。", say:"Two, please." },
+      { en:"Your flight has been delayed by two hours.", o:["您的航班延误两小时。","您的航班提前两小时。"], tip:"delay 延误，提前是 bring forward。", say:"Oh no. Will I still make my connection?" },
+      { en:"Do you prefer an earlier or a later flight?", o:["想改早一班还是晚一班？","想坐前面还是坐后面？"], tip:"flight 航班，座位是 seat。", say:"An earlier one, if possible." },
+      { en:"Please place your laptop in a separate bin.", o:["请把电脑单独放一个筐里。","请把电脑关机。"], tip:"bin 是安检的筐。", say:"Sure." },
+      { en:"Do you have any liquids over 100 ml?", o:["有超过 100 毫升的液体吗？","有超过 100 克的行李吗？"], tip:"liquid 液体。", say:"No, they are all small." },
+      { en:"The gate has changed to B12.", o:["登机口改成 B12 了。","座位号改成 B12 了。"], tip:"gate 登机口。", say:"Thanks for letting me know." },
+      { en:"Are you travelling alone?", o:["您一个人出行吗？","您一个人住吗？"], tip:"travel 出行，独居是 live alone。", say:"Yes, just me." },
+      { en:"Would you like to upgrade to business class?", o:["要升到商务舱吗？","要换成靠窗座位吗？"], tip:"upgrade 升舱。", say:"How much would that cost?" }
+    ]},
+    { name:"出租车", role:"你是出租车司机", who:"乘客", items:[
+      { en:"Could you take me to the airport?", o:["能带我去机场吗？","能带我去码头吗？"], tip:"airport 机场，码头是 dock。", say:"Sure, hop in." },
+      { en:"How much is it to the city centre?", o:["到市中心多少钱？","到市中心多久？"], tip:"how much 问价钱，how long 问时间。", say:"About thirty dollars on the meter." },
+      { en:"Can you stop at the next corner?", o:["能在下一个路口停吗？","能在下一个加油站停吗？"], tip:"corner 路口。", say:"No problem." },
+      { en:"Do you take credit cards?", o:["能刷信用卡吗？","能收现金吗？"], tip:"credit card 信用卡。", say:"Sorry, cash only." },
+      { en:"I am in a hurry. Can you take the highway?", o:["我赶时间，能走高速吗？","我不急，能走小路吗？"], tip:"in a hurry 赶时间，highway 高速。", say:"Sure, that is faster at this hour." },
+      { en:"Could you turn on the meter?", o:["能打表吗？","能开空调吗？"], tip:"meter 计价器。", say:"It is already on." },
+      { en:"Is it within walking distance?", o:["走路能到吗？","开车能到吗？"], tip:"within walking distance 步行可达。", say:"No, you had better take a cab." },
+      { en:"Do you mind if I open the window?", o:["介意我开窗吗？","介意我抽烟吗？"], tip:"open the window 开窗。", say:"Not at all." },
+      { en:"Keep the change.", o:["不用找零了。","请找一下零钱。"], tip:"keep the change 零钱不用找。", say:"Thank you, have a good night." }
+    ]},
+    { name:"商场购物", role:"你是店员", who:"顾客", items:[
+      { en:"Can I try this on?", o:["我能试穿吗？","我能退掉这个吗？"], tip:"try on 试穿，退货是 return。", say:"Sure, the fitting room is over there." },
+      { en:"Do you have this in a smaller size?", o:["有小一码的吗？","有便宜一点的吗？"], tip:"size 尺码，便宜是 cheaper。", say:"Let me check the back." },
+      { en:"Is this on sale?", o:["这个打折吗？","这个有现货吗？"], tip:"on sale 打折，in stock 有货。", say:"Yes, thirty percent off." },
+      { en:"Can I get a refund?", o:["能退款吗？","能换货吗？"], tip:"refund 退款，换货是 exchange。", say:"With the receipt, yes." },
+      { en:"Where is the fitting room?", o:["试衣间在哪？","收银台在哪？"], tip:"fitting room 试衣间，收银台是 checkout。", say:"Right behind you." },
+      { en:"Do you accept Alipay?", o:["能用支付宝吗？","能用积分吗？"], tip:"Alipay 支付宝。", say:"Yes, just scan here." },
+      { en:"What material is this made of?", o:["这是什么材质？","这是什么牌子的？"], tip:"material 材质，牌子是 brand。", say:"It is one hundred percent cotton." },
+      { en:"Is the price tax-inclusive?", o:["这个价格含税吗？","这个价格含运费吗？"], tip:"tax-inclusive 含税。", say:"Yes, the tag shows the final price." }
+    ]},
+    { name:"药房", role:"你是药师", who:"顾客", items:[
+      { en:"Do you have anything for a sore throat?", o:["有治喉咙痛的吗？","有治牙痛的吗？"], tip:"sore throat 喉咙痛。", say:"These lozenges should help." },
+      { en:"Do I need a prescription for this?", o:["这个需要处方吗？","这个需要预约吗？"], tip:"prescription 处方。", say:"No, it is over the counter." },
+      { en:"How many times a day should I take it?", o:["一天吃几次？","一次吃几片？"], tip:"how many times a day 问一天几次。", say:"Three times a day after meals." },
+      { en:"Does it cause drowsiness?", o:["吃了会犯困吗？","吃了会拉肚子吗？"], tip:"drowsiness 嗜睡、犯困。", say:"Yes, it may make you sleepy." },
+      { en:"Is this safe for children?", o:["小孩能吃吗？","孕妇能吃吗？"], tip:"children 小孩。", say:"This one is for adults only." },
+      { en:"Should I take it with food?", o:["要随餐吃吗？","要空腹吃吗？"], tip:"with food 随餐，空腹是 on an empty stomach。", say:"Yes, with meals." },
+      { en:"Do you have a generic version?", o:["有同成分的便宜版本吗？","有进口版本吗？"], tip:"generic 指同成分的通用名药，通常更便宜。", say:"Yes, it is half the price." }
+    ]},
+    { name:"电话客服", role:"你是客服", who:"客户", items:[
+      { en:"Can I have your account number, please?", o:["能提供一下账号吗？","能提供一下密码吗？"], tip:"account number 账号。", say:"Sure, let me read it to you." },
+      { en:"Would you like to hold?", o:["您愿意稍等一下吗？","您愿意稍后再打来吗？"], tip:"hold 指别挂断、等一下。", say:"Yes, I will hold." },
+      { en:"I will transfer you to the billing department.", o:["我帮您转到账单部门。","我帮您转到物流部门。"], tip:"billing 账单，物流是 shipping。", say:"Thank you." },
+      { en:"Could you repeat that, please?", o:["能再说一遍吗？","能说慢一点吗？"], tip:"repeat 重复，说慢点是 speak slower。", say:"Of course. One more time." },
+      { en:"Is there anything else I can help you with?", o:["还有其他需要帮忙的吗？","还有其他要投诉的吗？"], tip:"这是结束通话前的常用问句。", say:"No, that is all. Thanks." },
+      { en:"I am afraid that item is out of stock.", o:["这件商品缺货了。","这件商品涨价了。"], tip:"out of stock 缺货。", say:"When will it be back in stock?" },
+      { en:"We will process a refund within five business days.", o:["五个工作日内退款。","五个工作日内发货。"], tip:"business days 是工作日。", say:"Got it, thanks." }
+    ]},
+    { name:"房产中介", role:"你是房产中介", who:"租客", items:[
+      { en:"How much is the rent per month?", o:["月租多少？","押金多少？"], tip:"rent 租金，押金是 deposit。", say:"It is two thousand a month." },
+      { en:"Are the utilities included?", o:["水电费包含在内吗？","网费包含在内吗？"], tip:"utilities 指水、电、燃气这些。", say:"Water and gas are included." },
+      { en:"How long is the lease?", o:["租期多长？","离这儿多远？"], tip:"lease 租约。", say:"Usually one year." },
+      { en:"Does it come furnished?", o:["带家具吗？","带车位吗？"], tip:"furnished 带家具的。", say:"Yes, fully furnished." },
+      { en:"Is the neighbourhood safe at night?", o:["这附近晚上安全吗？","这附近晚上吵吗？"], tip:"safe 安全，吵是 noisy。", say:"Yes, it is a quiet area." },
+      { en:"Can I view the flat this weekend?", o:["这周末能看房吗？","这周末能签合同吗？"], tip:"view the flat 看房（英式 flat 就是公寓）。", say:"Sure, Saturday morning works." }
+    ]},
+    { name:"景点导游", role:"你是导游", who:"游客", items:[
+      { en:"What time does the museum close?", o:["博物馆几点关门？","博物馆几点开门？"], tip:"close 关门，开门是 open。", say:"At six." },
+      { en:"Is photography allowed inside?", o:["里面能拍照吗？","里面能吃东西吗？"], tip:"photography 拍照。", say:"No flash, though." },
+      { en:"How much is the entrance fee?", o:["门票多少钱？","停车费多少钱？"], tip:"entrance fee 门票。", say:"Twenty dollars for adults." },
+      { en:"Is there a guided tour in English?", o:["有英文讲解的团吗？","有英文手册吗？"], tip:"guided tour 有讲解的游览团。", say:"Yes, at ten and two." },
+      { en:"Where can I buy souvenirs?", o:["哪儿能买纪念品？","哪儿能买零食？"], tip:"souvenir 纪念品。", say:"The gift shop is by the exit." }
+    ]},
+    { name:"办公室", role:"你是同事", who:"同事", items:[
+      { en:"Can you send me the file by Friday?", o:["周五前把文件发我？","周五前把费用结一下？"], tip:"file 文件，费用是 fee。", say:"Sure, I will send it today." },
+      { en:"Are you free for a quick call at three?", o:["三点能快速通个电话吗？","三点有空一起吃饭吗？"], tip:"quick call 简短通话。", say:"Yes, three works." },
+      { en:"Could you take a look at my slides?", o:["能帮我看下我的幻灯片吗？","能帮我看下我的机票吗？"], tip:"slides 幻灯片。", say:"Of course, send them over." },
+      { en:"Let us push the meeting to next week.", o:["把会议推到下周吧。","把会议提前到下周吧。"], tip:"push ... to 是往后推。", say:"Works for me." }
+    ]}
+  ];
+
+  var POOL = [];
+  SCENES.forEach(function(sc, si){
+    sc.items.forEach(function(it, ii){
+      POOL.push({ id: si + "-" + ii, scene: sc.name, role: sc.role, who: sc.who,
+        en: it.en, opts: it.o.slice(), tip: it.tip, say: it.say });
+    });
+  });
+  var BY_ID = {};
+  POOL.forEach(function(p){ BY_ID[p.id] = p; });
+
+  var store = {};
+  try { store = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e){ store = {}; }
+  store.seen = store.seen || {};
+  store.days = store.days || {};
+  store.done = store.done || {};
+  store.settings = store.settings || { rate: 0.9, auto: true };
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e){} }
+
+  function el(id){ return document.getElementById(id); }
+  function hashStr(s){ var h = 2166136261; for (var i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0;
+    var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function shuffle(a, rnd){ for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(rnd() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function dkey(d){ d = d || new Date(); var m = d.getMonth() + 1, dd = d.getDate();
+    return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (dd < 10 ? "0" : "") + dd; }
+
+  function currentStreak(){
+    var d = new Date();
+    if (!store.done[dkey(d)]) d.setDate(d.getDate() - 1);
+    var n = 0;
+    while (store.done[dkey(d)]){ n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+
+  function buildDaily(k){
+    var rand = mulberry32(hashStr(k));
+    var all = POOL.map(function(p){ return p.id; });
+    shuffle(all, rand);
+    var fresh = all.filter(function(id){ return !store.seen[id]; });
+    var old = all.filter(function(id){ return store.seen[id]; }).sort(function(a, b){
+      return (store.seen[a] || "").localeCompare(store.seen[b] || ""); });
+    return fresh.concat(old).slice(0, DAILY);
+  }
+
+  // ---------- speech ----------
+  var voice = null;
+  function pickVoice(){
+    if (!("speechSynthesis" in window)) return null;
+    var vs = speechSynthesis.getVoices() || [];
+    if (!vs.length) return null;
+    var en = vs.filter(function(v){ return /^en[-_]/i.test(v.lang); });
+    if (!en.length) return null;
+    return en.filter(function(v){ return /en[-_]US/i.test(v.lang) && /google|samantha|natural|premium/i.test(v.name); })[0]
+        || en.filter(function(v){ return /en[-_]US/i.test(v.lang); })[0] || en[0];
+  }
+  if ("speechSynthesis" in window){
+    speechSynthesis.onvoiceschanged = function(){ voice = pickVoice(); };
+    voice = pickVoice();
+  }
+  function speak(text, rate){
+    if (!("speechSynthesis" in window)) return;
+    try {
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-US";
+      u.rate = rate || store.settings.rate || 0.9;
+      var v = voice || pickVoice();
+      if (v) u.voice = v;
+      speechSynthesis.speak(u);
+    } catch(e){}
+  }
+
+  // ---------- state ----------
+  var S = null, Stype = "daily", resolved = false;
+
+  function show(which){
+    ["home", "quiz", "done"].forEach(function(k){ el(k).hidden = (k !== which); });
+    window.scrollTo(0, 0);
+  }
+
+  function refreshHome(){
+    var k = dkey();
+    var rec = store.days[k];
+    var doneN = rec ? Math.min(rec.i, rec.ids.length) : 0;
+    el("homeDone").textContent = doneN;
+    el("homeTotal").textContent = "/" + (rec ? rec.ids.length : DAILY);
+    el("homeBar").style.width = (doneN / (rec ? rec.ids.length : DAILY) * 100) + "%";
+    el("streakPill").textContent = "连续 " + currentStreak() + " 天";
+    el("homeMeta").textContent = "共 " + POOL.length + " 题 · " + SCENES.length + " 个场景";
+    el("btnStart").textContent = (rec && rec.i > 0 && rec.i < rec.ids.length) ? "继续练习" : "开始练习";
+  }
+
+  function startDaily(){
+    var k = dkey();
+    var rec = store.days[k];
+    if (!rec){
+      rec = { ids: buildDaily(k), i: 0, right: 0, wrong: [], done: false };
+      store.days[k] = rec;
+      save();
+    }
+    S = rec; Stype = "daily";
+    if (S.i >= S.ids.length){ showDone(); return; }
+    show("quiz"); renderQ();
+  }
+
+  function renderQ(){
+    var q = BY_ID[S.ids[S.i]];
+    resolved = false;
+    el("sceneTag").textContent = q.scene;
+    el("roleTag").textContent = q.role;
+    el("whoName").textContent = q.who;
+    el("enLine").textContent = q.en;
+    el("enLine").classList.remove("hiddenText");
+    el("btnHide").textContent = "🙈 隐藏原文";
+    el("reward").hidden = true;
+    el("micOut").textContent = "";
+
+    var opts = q.opts.slice();
+    var r = mulberry32(hashStr(q.id + S.i + dkey()));
+    if (r() < 0.5) opts.reverse();
+
+    var box = el("opts");
+    box.innerHTML = "";
+    opts.forEach(function(t, i){
+      var b = document.createElement("button");
+      b.className = "opt";
+      var k = document.createElement("span"); k.className = "key"; k.textContent = i === 0 ? "A" : "B";
+      var s = document.createElement("span"); s.className = "txt"; s.textContent = t;
+      b.appendChild(k); b.appendChild(s);
+      b.dataset.ok = (t === q.opts[0]) ? "1" : "0";
+      b.addEventListener("click", function(){ answer(b, q); });
+      box.appendChild(b);
+    });
+
+    el("counter").textContent = (S.i + 1) + "/" + S.ids.length;
+    el("qbar").style.width = (S.i / S.ids.length * 100) + "%";
+    if (store.settings.auto) setTimeout(function(){ speak(q.en); }, 280);
+  }
+
+  function answer(btn, q){
+    if (resolved) return;
+    resolved = true;
+    var ok = btn.dataset.ok === "1";
+    Array.prototype.forEach.call(el("opts").children, function(b){
+      b.classList.add("locked");
+      if (b.dataset.ok === "1") b.classList.add("correct");
+    });
+    if (!ok) btn.classList.add("wrong");
+
+    if (ok) S.right++; else S.wrong.push(q.id);
+    store.seen[q.id] = dkey();
+    save();
+
+    el("verdict").textContent = ok ? "✓ 答对了" : "✗ 记一下这个";
+    el("verdict").className = "verdict " + (ok ? "ok" : "bad");
+    el("tip").textContent = q.tip;
+    el("sayText").textContent = q.say;
+    el("micOut").textContent = "";
+    el("reward").hidden = false;
+    el("btnNext").textContent = (S.i === S.ids.length - 1) ? "看结果 →" : "下一题 →";
+    if (ok) speak(q.say);
+  }
+
+  function next(){
+    S.i++;
+    save();
+    if (S.i >= S.ids.length){
+      if (Stype === "daily"){ store.done[dkey()] = true; save(); }
+      showDone(); return;
+    }
+    renderQ();
+  }
+
+  function showDone(){
+    el("doneScore").textContent = S.right + "/" + S.ids.length;
+    el("doneNote").textContent = Stype === "daily"
+      ? "今天的 " + S.ids.length + " 题完成啦，明天再来一组新的。"
+      : "这组练完啦。";
+    var wl = el("wrongList"); wl.innerHTML = "";
+    if (S.wrong && S.wrong.length){
+      el("wrongCard").hidden = false;
+      S.wrong.forEach(function(id){
+        var q = BY_ID[id];
+        var d = document.createElement("div"); d.className = "wrongItem";
+        var a = document.createElement("div"); a.className = "w-en"; a.textContent = q.en;
+        var b = document.createElement("div"); b.className = "w-cn"; b.textContent = q.scene + " · " + q.opts[0];
+        d.appendChild(a); d.appendChild(b);
+        wl.appendChild(d);
+      });
+      el("btnReview").hidden = false;
+    } else {
+      el("wrongCard").hidden = true;
+      el("btnReview").hidden = true;
+    }
+    show("done");
+    refreshHome();
+  }
+
+  function reviewWrong(){
+    var ids = S.wrong.slice();
+    S = { ids: ids, i: 0, right: 0, wrong: [] };
+    Stype = "extra";
+    show("quiz"); renderQ();
+  }
+
+  function again(){
+    var ids = POOL.map(function(p){ return p.id; });
+    shuffle(ids, Math.random);
+    S = { ids: ids.slice(0, DAILY), i: 0, right: 0, wrong: [] };
+    Stype = "extra";
+    show("quiz"); renderQ();
+  }
+
+  // ---------- events ----------
+  el("btnStart").addEventListener("click", startDaily);
+  el("btnPlay").addEventListener("click", function(){ speak(el("enLine").textContent); });
+  el("btnSlow").addEventListener("click", function(){ speak(el("enLine").textContent, 0.6); });
+  el("btnHide").addEventListener("click", function(){
+    var e = el("enLine"); e.classList.toggle("hiddenText");
+    el("btnHide").textContent = e.classList.contains("hiddenText") ? "👀 显示原文" : "🙈 隐藏原文";
+  });
+  el("btnNext").addEventListener("click", next);
+  el("btnQuit").addEventListener("click", function(){ save(); refreshHome(); show("home"); });
+  el("btnReview").addEventListener("click", reviewWrong);
+  el("btnAgain").addEventListener("click", again);
+  el("btnHome").addEventListener("click", function(){ refreshHome(); show("home"); });
+  el("btnSayPlay").addEventListener("click", function(){ speak(el("sayText").textContent, 0.85); });
+
+  Array.prototype.forEach.call(document.querySelectorAll("#rateSeg button"), function(b){
+    if (parseFloat(b.dataset.rate) === store.settings.rate) b.classList.add("on");
+    b.addEventListener("click", function(){
+      Array.prototype.forEach.call(document.querySelectorAll("#rateSeg button"), function(x){ x.classList.remove("on"); });
+      b.classList.add("on");
+      store.settings.rate = parseFloat(b.dataset.rate);
+      save();
+    });
+  });
+  el("autoPlay").checked = !!store.settings.auto;
+  el("autoPlay").addEventListener("change", function(){
+    store.settings.auto = el("autoPlay").checked; save();
+  });
+
+  // ---------- speech recognition (optional) ----------
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (SR) el("btnMic").hidden = false;
+  function overlap(heard, target){
+    var norm = function(s){ return s.toLowerCase().replace(/[^a-z ]/g, " ").split(/\s+/).filter(Boolean); };
+    var h = norm(heard), t = norm(target), hit = 0, pool = h.slice();
+    t.forEach(function(w){ var i = pool.indexOf(w); if (i > -1){ hit++; pool.splice(i, 1); } });
+    return { hit: hit, total: t.length };
+  }
+  var recog = null;
+  el("btnMic").addEventListener("click", function(){
+    if (!SR) return;
+    try {
+      if (recog) recog.stop();
+      recog = new SR();
+      recog.lang = "en-US";
+      recog.interimResults = false;
+      recog.maxAlternatives = 1;
+      recog.onstart = function(){ el("micOut").textContent = "🎤 正在听，请念出来…"; };
+      recog.onerror = function(e){ el("micOut").textContent = "没听清（" + e.error + "），再试一次。"; };
+      recog.onresult = function(ev){
+        var heard = (ev.results[0][0].transcript || "").trim();
+        var r = overlap(heard, el("sayText").textContent);
+        el("micOut").textContent = "听到：“" + heard + "” · 对上 " + r.hit + "/" + r.total + " 个词";
+      };
+      recog.start();
+    } catch(e){
+      el("micOut").textContent = "这台设备用不了语音识别，直接照着念就好。";
+    }
+  });
+
+  refreshHome();
+  show("home");
+})();
+</script>
+</body>
+</html>
